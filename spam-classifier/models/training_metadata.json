@@ -1,0 +1,426 @@
+{
+  "random_state": 42,
+  "preprocessing_stats": {
+    "raw_messages": 5574,
+    "missing_values": 0,
+    "duplicates_removed": 414,
+    "clean_messages": 5158,
+    "ham_count": 4516,
+    "spam_count": 642
+  },
+  "eda_summary": {
+    "first_five": [
+      {
+        "label": "ham",
+        "message": "Go until jurong point, crazy.. Available only in bugis n great world la e buffet... Cine there got amore wat..."
+      },
+      {
+        "label": "ham",
+        "message": "Ok lar... Joking wif u oni..."
+      },
+      {
+        "label": "spam",
+        "message": "Free entry in 2 a wkly comp to win FA Cup final tkts 21st May 2005. Text FA to 87121 to receive entry question(std txt rate)T&C's apply 08452810075over18's"
+      },
+      {
+        "label": "ham",
+        "message": "U dun say so early hor... U c already then say..."
+      },
+      {
+        "label": "ham",
+        "message": "Nah I don't think he goes to usf, he lives around here though"
+      }
+    ],
+    "raw_total": 5574,
+    "clean_total": 5158,
+    "ham_count": 4516,
+    "spam_count": 642,
+    "ham_pct": 87.55,
+    "spam_pct": 12.45,
+    "avg_char_ham": 70.89,
+    "avg_char_spam": 137.41,
+    "median_char_ham": 53.0,
+    "median_char_spam": 148.0,
+    "avg_word_ham": 14.24,
+    "avg_word_spam": 23.7,
+    "top_words_ham": [
+      [
+        "gt",
+        288
+      ],
+      [
+        "lt",
+        287
+      ],
+      [
+        "just",
+        282
+      ],
+      [
+        "ok",
+        256
+      ],
+      [
+        "ll",
+        233
+      ],
+      [
+        "got",
+        227
+      ],
+      [
+        "know",
+        226
+      ],
+      [
+        "like",
+        224
+      ],
+      [
+        "good",
+        217
+      ],
+      [
+        "come",
+        214
+      ],
+      [
+        "ur",
+        203
+      ],
+      [
+        "time",
+        193
+      ],
+      [
+        "love",
+        186
+      ],
+      [
+        "day",
+        185
+      ],
+      [
+        "going",
+        164
+      ]
+    ],
+    "top_words_spam": [
+      [
+        "free",
+        190
+      ],
+      [
+        "txt",
+        131
+      ],
+      [
+        "ur",
+        119
+      ],
+      [
+        "stop",
+        111
+      ],
+      [
+        "text",
+        107
+      ],
+      [
+        "mobile",
+        105
+      ],
+      [
+        "reply",
+        96
+      ],
+      [
+        "claim",
+        95
+      ],
+      [
+        "url",
+        89
+      ],
+      [
+        "prize",
+        79
+      ],
+      [
+        "just",
+        66
+      ],
+      [
+        "cash",
+        64
+      ],
+      [
+        "new",
+        64
+      ],
+      [
+        "150p",
+        61
+      ],
+      [
+        "send",
+        59
+      ]
+    ]
+  },
+  "split_stats": {
+    "train_size": 4126,
+    "test_size": 1032,
+    "train_ham": 3612,
+    "train_spam": 514,
+    "test_ham": 904,
+    "test_spam": 128
+  },
+  "evaluation_results": [
+    {
+      "model_name": "Multinomial Naive Bayes",
+      "accuracy": 0.9699612403100775,
+      "precision": 1.0,
+      "recall": 0.7578125,
+      "f1_score": 0.8622222222222222,
+      "confusion_matrix": [
+        [
+          904,
+          0
+        ],
+        [
+          31,
+          97
+        ]
+      ],
+      "tn": 904,
+      "fp": 0,
+      "fn": 31,
+      "tp": 97,
+      "classification_report_text": "                precision    recall  f1-score   support\n\nNot Spam (Ham)     0.9668    1.0000    0.9831       904\n          Spam     1.0000    0.7578    0.8622       128\n\n      accuracy                         0.9700      1032\n     macro avg     0.9834    0.8789    0.9227      1032\n  weighted avg     0.9710    0.9700    0.9681      1032\n",
+      "classification_report_dict": {
+        "Not Spam (Ham)": {
+          "precision": 0.9668449197860962,
+          "recall": 1.0,
+          "f1-score": 0.9831430125067971,
+          "support": 904.0
+        },
+        "Spam": {
+          "precision": 1.0,
+          "recall": 0.7578125,
+          "f1-score": 0.8622222222222222,
+          "support": 128.0
+        },
+        "accuracy": 0.9699612403100775,
+        "macro avg": {
+          "precision": 0.9834224598930481,
+          "recall": 0.87890625,
+          "f1-score": 0.9226826173645097,
+          "support": 1032.0
+        },
+        "weighted avg": {
+          "precision": 0.9709571777971231,
+          "recall": 0.9699612403100775,
+          "f1-score": 0.9681450850296405,
+          "support": 1032.0
+        }
+      },
+      "supports_proba": true,
+      "key": "multinomial_naive_bayes"
+    },
+    {
+      "model_name": "Logistic Regression",
+      "accuracy": 0.9612403100775194,
+      "precision": 0.9782608695652174,
+      "recall": 0.703125,
+      "f1_score": 0.8181818181818182,
+      "confusion_matrix": [
+        [
+          902,
+          2
+        ],
+        [
+          38,
+          90
+        ]
+      ],
+      "tn": 902,
+      "fp": 2,
+      "fn": 38,
+      "tp": 90,
+      "classification_report_text": "                precision    recall  f1-score   support\n\nNot Spam (Ham)     0.9596    0.9978    0.9783       904\n          Spam     0.9783    0.7031    0.8182       128\n\n      accuracy                         0.9612      1032\n     macro avg     0.9689    0.8505    0.8982      1032\n  weighted avg     0.9619    0.9612    0.9584      1032\n",
+      "classification_report_dict": {
+        "Not Spam (Ham)": {
+          "precision": 0.9595744680851064,
+          "recall": 0.9977876106194691,
+          "f1-score": 0.9783080260303688,
+          "support": 904.0
+        },
+        "Spam": {
+          "precision": 0.9782608695652174,
+          "recall": 0.703125,
+          "f1-score": 0.8181818181818182,
+          "support": 128.0
+        },
+        "accuracy": 0.9612403100775194,
+        "macro avg": {
+          "precision": 0.968917668825162,
+          "recall": 0.8504563053097345,
+          "f1-score": 0.8982449221060935,
+          "support": 1032.0
+        },
+        "weighted avg": {
+          "precision": 0.9618921612919419,
+          "recall": 0.9612403100775194,
+          "f1-score": 0.9584474111034168,
+          "support": 1032.0
+        }
+      },
+      "supports_proba": true,
+      "key": "logistic_regression"
+    },
+    {
+      "model_name": "Linear Support Vector Machine (LinearSVC)",
+      "accuracy": 0.9815891472868217,
+      "precision": 0.9739130434782609,
+      "recall": 0.875,
+      "f1_score": 0.9218106995884774,
+      "confusion_matrix": [
+        [
+          901,
+          3
+        ],
+        [
+          16,
+          112
+        ]
+      ],
+      "tn": 901,
+      "fp": 3,
+      "fn": 16,
+      "tp": 112,
+      "classification_report_text": "                precision    recall  f1-score   support\n\nNot Spam (Ham)     0.9826    0.9967    0.9896       904\n          Spam     0.9739    0.8750    0.9218       128\n\n      accuracy                         0.9816      1032\n     macro avg     0.9782    0.9358    0.9557      1032\n  weighted avg     0.9815    0.9816    0.9812      1032\n",
+      "classification_report_dict": {
+        "Not Spam (Ham)": {
+          "precision": 0.9825517993456925,
+          "recall": 0.9966814159292036,
+          "f1-score": 0.9895661724327293,
+          "support": 904.0
+        },
+        "Spam": {
+          "precision": 0.9739130434782609,
+          "recall": 0.875,
+          "f1-score": 0.9218106995884774,
+          "support": 128.0
+        },
+        "accuracy": 0.9815891472868217,
+        "macro avg": {
+          "precision": 0.9782324214119766,
+          "recall": 0.9358407079646018,
+          "f1-score": 0.9556884360106033,
+          "support": 1032.0
+        },
+        "weighted avg": {
+          "precision": 0.981480325749732,
+          "recall": 0.9815891472868217,
+          "f1-score": 0.9811623928551476,
+          "support": 1032.0
+        }
+      },
+      "supports_proba": false,
+      "key": "linear_svc"
+    }
+  ],
+  "comparison_table": [
+    {
+      "Model Name": "Linear Support Vector Machine (LinearSVC)",
+      "Accuracy": 0.9816,
+      "Precision": 0.9739,
+      "Recall": 0.875,
+      "F1-score": 0.9218
+    },
+    {
+      "Model Name": "Multinomial Naive Bayes",
+      "Accuracy": 0.97,
+      "Precision": 1.0,
+      "Recall": 0.7578,
+      "F1-score": 0.8622
+    },
+    {
+      "Model Name": "Logistic Regression",
+      "Accuracy": 0.9612,
+      "Precision": 0.9783,
+      "Recall": 0.7031,
+      "F1-score": 0.8182
+    }
+  ],
+  "best_model_summary": {
+    "best_model_name": "Linear Support Vector Machine (LinearSVC)",
+    "best_metrics": {
+      "model_name": "Linear Support Vector Machine (LinearSVC)",
+      "accuracy": 0.9815891472868217,
+      "precision": 0.9739130434782609,
+      "recall": 0.875,
+      "f1_score": 0.9218106995884774,
+      "confusion_matrix": [
+        [
+          901,
+          3
+        ],
+        [
+          16,
+          112
+        ]
+      ],
+      "tn": 901,
+      "fp": 3,
+      "fn": 16,
+      "tp": 112,
+      "classification_report_text": "                precision    recall  f1-score   support\n\nNot Spam (Ham)     0.9826    0.9967    0.9896       904\n          Spam     0.9739    0.8750    0.9218       128\n\n      accuracy                         0.9816      1032\n     macro avg     0.9782    0.9358    0.9557      1032\n  weighted avg     0.9815    0.9816    0.9812      1032\n",
+      "classification_report_dict": {
+        "Not Spam (Ham)": {
+          "precision": 0.9825517993456925,
+          "recall": 0.9966814159292036,
+          "f1-score": 0.9895661724327293,
+          "support": 904.0
+        },
+        "Spam": {
+          "precision": 0.9739130434782609,
+          "recall": 0.875,
+          "f1-score": 0.9218106995884774,
+          "support": 128.0
+        },
+        "accuracy": 0.9815891472868217,
+        "macro avg": {
+          "precision": 0.9782324214119766,
+          "recall": 0.9358407079646018,
+          "f1-score": 0.9556884360106033,
+          "support": 1032.0
+        },
+        "weighted avg": {
+          "precision": 0.981480325749732,
+          "recall": 0.9815891472868217,
+          "f1-score": 0.9811623928551476,
+          "support": 1032.0
+        }
+      },
+      "supports_proba": false,
+      "key": "linear_svc"
+    },
+    "ranked_models": [
+      "Linear Support Vector Machine (LinearSVC)",
+      "Multinomial Naive Bayes",
+      "Logistic Regression"
+    ],
+    "explanation": "**Linear Support Vector Machine (LinearSVC)** achieved the strongest overall balance on the held-out test set with an **F1-score of 0.9218** (Precision: **0.9739**, Recall: **0.8750**, Accuracy: **0.9816**). On the test split, it correctly flagged **112** spam messages with only **3** false positives (legitimate messages marked as spam) and **16** false negatives (missed spam). Compared to the runner-up (**Multinomial Naive Bayes**, F1-score: 0.8622, Precision: 1.0000, Recall: 0.7578), Linear Support Vector Machine (LinearSVC) leads by **+0.0596** in F1-score. LinearSVC excels on high-dimensional sparse TF-IDF text features because maximum-margin linear hyperplanes separate discriminative spam keywords cleanly without being distorted by correlated n-grams or overly conservative probability shrinkage."
+  },
+  "model_paths": {
+    "Multinomial Naive Bayes": "C:\\Users\\Harsha L\\OneDrive\\Documents\\spam email classifier\\spam-classifier\\models\\multinomial_naive_bayes.joblib",
+    "Logistic Regression": "C:\\Users\\Harsha L\\OneDrive\\Documents\\spam email classifier\\spam-classifier\\models\\logistic_regression.joblib",
+    "Linear Support Vector Machine (LinearSVC)": "C:\\Users\\Harsha L\\OneDrive\\Documents\\spam email classifier\\spam-classifier\\models\\linear_svc.joblib"
+  },
+  "charts": {
+    "model_comparison": "C:\\Users\\Harsha L\\OneDrive\\Documents\\spam email classifier\\spam-classifier\\models\\model_comparison.png",
+    "confusion_matrices": "C:\\Users\\Harsha L\\OneDrive\\Documents\\spam email classifier\\spam-classifier\\models\\confusion_matrices.png"
+  }
+}
